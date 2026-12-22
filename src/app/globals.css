@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* ============================================================
+   SUYASH HOSPITAL DESIGN SYSTEM TOKENS (Source of Truth: DESIGN.md)
+   ============================================================ */
+:root {
+  /* Colors */
+  --color-primary: #09243C;
+  --color-accent: #FFCC53;
+  --color-canvas: #FFFFFF;
+  --color-on-primary: #FFFFFF;
+  --color-ink: #000000;
+  --color-body: #16213E;
+  --color-muted: #515F66;
+  --color-faint: #6B7280;
+  --color-hairline: #EBEBEB;
+  --color-accent-1: #212529;
+  --color-accent-2: #043460;
+  --color-accent-3: #C4FDA0;
+  --color-accent-4: #6EC23A;
+  --color-accent-5: #FFC107;
+  --color-accent-6: #273171;
+  --color-neutral-1: #E1E5E8;
+  --color-neutral-2: #F5F5F5;
+
+  /* Light Theme Surface Hierarchy */
+  --bg: #FFFFFF;
+  --surface: #F7F7F7;
+  --surface-raised: #EDEDED;
+  --text: #000000;
+  --text-muted: #16213E;
+  --border: #EBEBEB;
+  --focus-ring: #09243C;
+
+  /* Spacing Scale (4px base unit) */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-xxl: 28px;
+  --space-xxxl: 32px;
+  --space-section: 36px;
+  --space-band: 40px;
+
+  /* Border Radius Scale */
+  --rounded-none: 0px;
+  --rounded-xs: 8px;
+  --rounded-sm: 10px;
+  --rounded-full: 9999px;
+
+  /* Elevation & Shadows */
+  --shadow-dropdown: rgba(0, 0, 0, 0.08) -8px 8px 24px 0px;
+  --shadow-hover-lift: rgba(32, 32, 37, 0.19) 0px 4px 8px 1px;
+  --shadow-elevated: rgba(32, 32, 37, 0.23) 0px 10px 10px 4px;
+  --shadow-card-hover: rgba(55, 62, 70, 0.07) 0px 7px 15px 1px;
+
+  /* Font Families */
+  --font-display: "GT-Walsheim", var(--font-jakarta), Helvetica, Arial, sans-serif;
+  --font-body: "Satoshi", var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-nav: var(--font-inter), Helvetica, Arial, sans-serif;
+  --font-quote: var(--font-roboto), sans-serif;
+
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-accent: var(--color-accent);
+  --color-canvas: var(--color-canvas);
+  --color-ink: var(--color-ink);
+  --color-body: var(--color-body);
+  --color-muted: var(--color-muted);
+  --color-faint: var(--color-faint);
+  --color-hairline: var(--color-hairline);
+  --color-neutral-1: var(--color-neutral-1);
+  --color-neutral-2: var(--color-neutral-2);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-nav: var(--font-nav);
+  --font-quote: var(--font-quote);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.56;
+  letter-spacing: 0px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Display typography helper: 40px+ uses -1px letter-spacing */
+.font-display-tight {
+  font-family: var(--font-display);
+  letter-spacing: -1px;
+}
+
+/* DesignMD Input & Form Focus States */
+.suyash-input {
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--rounded-sm);
+  padding: 12px 16px;
+  min-height: 48px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-body);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.suyash-input::placeholder {
+  color: var(--color-faint);
+}
+
+.suyash-input:focus {
+  outline: none;
+  border-color: rgb(134, 183, 254);
+  box-shadow: rgba(13, 110, 253, 0.25) 0px 0px 0px 0.25rem;
+}
+
+.suyash-input--error {
+  border-color: rgb(220, 53, 69);
+}
+
+.suyash-input--error:focus {
+  border-color: rgb(220, 53, 69);
+  box-shadow: rgba(220, 53, 69, 0.25) 0px 0px 0px 0.25rem;
+}
+
+.suyash-input--success {
+  border-color: rgb(25, 135, 84);
+}
+
+.suyash-input--success:focus {
+  border-color: rgb(25, 135, 84);
+  box-shadow: rgba(25, 135, 84, 0.25) 0px 0px 0px 0.25rem;
+}
+
+/* Card flat default -> subtle hover lift */
+.suyash-card {
+  background: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--rounded-none);
+  box-shadow: none;
+  transition: box-shadow 200ms ease, transform 200ms ease, border-color 200ms ease;
+}
+
+.suyash-card:hover {
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-neutral-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .suyash-card,
+  .suyash-input {
+    transition: none;
+  }
+}
